@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 🩷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffc0cb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Corazones de fondo */
+  .heart-bg {
+    position: absolute;
+    font-size: 60px;
+    color: #ff69b4;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+  }
+
+  /* Carta inicial */
+  .card {
+    background: linear-gradient(145deg, #fff0f5, #ffe4e1);
+    padding: 30px;
+    border-radius: 35px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(255,20,147,0.5);
+    border: 3px solid #ffb6c1;
+    max-width: 400px;
+    position: relative;
+  }
+
+  .card img {
+    max-width: 250px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+    border: 3px solid #ffb6c1;
+  }
+
+  .card h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #ff1493;
+    margin-bottom: 20px;
+  }
+
+  /* Botones juntos */
+  .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    position: relative;
+  }
+
+  .btn {
+    padding: 12px 25px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #siBtn {
+    background-color: #ff69b4;
+    color: white;
+  }
+  #siBtn:hover { background-color: #ff1493; }
+
+  #noBtn {
+    background-color: #d63384;
+    color: white;
+  }
+
+  /* Modal romántico */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-content {
+    background: linear-gradient(145deg, #fff0f5, #ffe4e1);
+    margin: 8% auto;
+    padding: 40px 35px;
+    border-radius: 35px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(255,20,147,0.5);
+    border: 3px solid #ffb6c1;
+    font-family: 'Dancing Script', cursive;
+    position: relative;
+    animation: slideDown 0.5s;
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-content img {
+    max-width: 250px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+    border: 3px solid #ffb6c1;
+  }
+
+  /* Contador con frase romántica */
+  #contador {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff1493;
+    margin-bottom: 15px;
+  }
+
+  .feliz {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff1493;
+    margin-top: 10px;
+  }
+
+  .close-btn {
+    background-color: #ff69b4;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: 20px;
+    transition: 0.3s;
+  }
+
+  .close-btn:hover { background-color: #ff1493; }
+
+  /* Emoji grande 😻 */
+  .big-cat {
+    position: fixed;
+    font-size: 120px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 4s ease-out;
+    z-index: 20;
+  }
+
+  /* Explosión emojis */
+  .cat-float {
+    position: absolute;
+    font-size: 28px;
+    animation: catFloat linear forwards;
+    z-index: 15;
+  }
+
+  @keyframes catFloat {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-400px) rotate(360deg); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Carta principal -->
+<div class="card">
+  <img src="foto.png" alt="Foto hermosa">
+  <h1>¿Quieres ser mi San Valentín? 🩷</h1>
+  <div class="button-group">
+    <button id="siBtn" class="btn">Sí</button>
+    <button id="noBtn" class="btn">No</button>
+  </div>
+</div>
+
+<!-- Modal con frase y contador -->
+<div id="miModal" class="modal">
+  <div class="modal-content">
+    <img src="imagen.png" alt="Foto carta">
+    <div id="contador"></div>
+    <div class="feliz">Feliz San Valentín 🩷</div>
+    <button class="close-btn" onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<audio id="miAudio" src="musica.mp3" loop></audio>
+
+<script>
+  // Corazones de fondo
+  const body = document.body;
+  for(let i = 0; i < 30; i++){
+    const heart = document.createElement('div');
+    heart.className = 'heart-bg';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (50 + Math.random() * 40) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    heart.innerText = '🩷';
+    body.appendChild(heart);
+  }
+
+  const siBtn = document.getElementById('siBtn');
+  const noBtn = document.getElementById('noBtn');
+  const modal = document.getElementById('miModal');
+  const audio = document.getElementById('miAudio');
+  const contador = document.getElementById('contador');
+
+  // Botón NO se mueve
+  noBtn.addEventListener('mouseenter', () => {
+    const group = document.querySelector('.button-group');
+    const maxX = group.offsetWidth - noBtn.offsetWidth;
+    const maxY = group.offsetHeight - noBtn.offsetHeight;
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  });
+
+  function abrirModal() {
+    const explosionDuration = 4000;
+    for(let i=0; i<40; i++){
+      const cat = document.createElement('div');
+      cat.className = 'cat-float';
+      cat.innerText = '😻';
+      cat.style.left = Math.random() * 100 + 'vw';
+      cat.style.top = Math.random() * 100 + 'vh';
+      cat.style.fontSize = (25 + Math.random()*50) + 'px';
+      cat.style.animationDuration = (2 + Math.random()*3) + 's';
+      document.body.appendChild(cat);
+      setTimeout(() => { document.body.removeChild(cat); }, explosionDuration);
+    }
+
+    setTimeout(() => {
+      const bigCat = document.createElement('div');
+      bigCat.className = 'big-cat';
+      bigCat.innerText = '😻';
+      document.body.appendChild(bigCat);
+      setTimeout(() => { bigCat.style.opacity = 0; }, 100);
+      setTimeout(() => { document.body.removeChild(bigCat); }, 4100);
+    }, explosionDuration);
+
+    modal.style.display = 'block';
+    audio.play();
+
+    function updateCounter() {
+      const inicio = new Date(2010,0,13);
+      const ahora = new Date();
+      let diff = ahora - inicio;
+
+      const años = Math.floor(diff / (1000*60*60*24*365));
+      const meses = Math.floor((diff % (1000*60*60*24*365)) / (1000*60*60*24*30));
+      const dias = Math.floor((diff % (1000*60*60*24*30)) / (1000*60*60*24));
+      const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const segundos = Math.floor((diff % (1000*60)) / 1000);
+
+      contador.innerHTML = `Hace tiempo nació lo más importante de mi vida: <br> ${años} años - ${meses} meses - ${dias} días - ${horas}h - ${minutos}m - ${segundos}s`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter,1000);
+  }
+
+  function cerrarModal() {
+    modal.style.display = 'none';
+    audio.pause();
+  }
+
+  siBtn.addEventListener('click', abrirModal);
+  window.onclick = function(event) {
+    if (event.target == modal) cerrarModal();
+  }
+
+</script>
+
+</body>
+</html>
